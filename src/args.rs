@@ -14,14 +14,24 @@ pub struct Args {
     pub filenames: Vec<String>,
 
     /// Locate & print any sequence of at least <number>
-    #[arg(short, default_value_t = 4)]
+    #[arg(short, long = "bytes", default_value_t = 4)]
     pub n: usize,
 
     /// Print the name of the file before each string
-    #[arg(short = 'f')]
+    #[arg(short = 'f', long = "print-file-name")]
     pub f: bool,
 
     /// Print the location of the string in base 8, 10 or 16
-    #[arg(short, value_enum)]
+    #[arg(short = 't', long = "radix", value_enum)]
     pub t: Option<Radix>,
+
+    /// An alias for --radix=o
+    #[arg(short = 'o', action = clap::ArgAction::SetTrue)]
+    pub o: bool,
+}
+
+impl Args {
+    pub fn radix(&self) -> Option<Radix> {
+        if self.o { Some(Radix::O) } else { self.t }
+    }
 }

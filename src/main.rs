@@ -11,7 +11,14 @@ fn main() {
     let mut has_error = false;
 
     if args.filenames.is_empty() {
-        if let Err(e) = core::strings(io::stdin(), None, args.n, args.t, args.f, io::stdout()) {
+        if let Err(e) = core::strings(
+            io::stdin(),
+            None,
+            args.n,
+            args.radix(),
+            args.f,
+            io::stdout(),
+        ) {
             eprintln!("{}", e);
             has_error = true;
         }
@@ -28,9 +35,14 @@ fn main() {
 
             let reader = BufReader::new(file);
 
-            if let Err(e) =
-                core::strings(reader, Some(filename), args.n, args.t, args.f, io::stdout())
-            {
+            if let Err(e) = core::strings(
+                reader,
+                Some(filename),
+                args.n,
+                args.radix(),
+                args.f,
+                io::stdout(),
+            ) {
                 eprintln!("{}", e);
                 has_error = true;
             }
