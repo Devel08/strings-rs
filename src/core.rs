@@ -42,6 +42,7 @@ pub fn strings<R: Read, W: Write>(
         return Err("strings: minimum string length is too small: 0".into());
     }
 
+    let display_name = name.unwrap_or("{standard input}");
     let mut buffer = [0u8; 4096];
     let mut current_string = Vec::new();
     let mut total_bytes_read: usize = 0;
@@ -49,7 +50,7 @@ pub fn strings<R: Read, W: Write>(
     loop {
         let bytes_read = input
             .read(&mut buffer)
-            .map_err(|e| format!("strings: '{}': {}", name.unwrap_or("stdin"), e))?;
+            .map_err(|e| format!("strings: '{}': {}", display_name, e))?;
 
         if bytes_read == 0 {
             break;
@@ -64,7 +65,6 @@ pub fn strings<R: Read, W: Write>(
                 if current_string.len() >= n_len {
                     let string_start = current_byte_location - current_string.len();
                     let s = String::from_utf8_lossy(&current_string);
-                    let file_name = name.unwrap_or("stdin");
 
                     print_line(
                         &mut output,
@@ -72,7 +72,7 @@ pub fn strings<R: Read, W: Write>(
                         &s,
                         radix,
                         file_name_flag,
-                        file_name,
+                        display_name,
                     )?;
                 }
                 current_string.clear();
@@ -85,7 +85,6 @@ pub fn strings<R: Read, W: Write>(
     if current_string.len() >= n_len {
         let string_start = total_bytes_read - current_string.len();
         let s = String::from_utf8_lossy(&current_string);
-        let file_name = name.unwrap_or("stdin");
 
         print_line(
             &mut output,
@@ -93,7 +92,7 @@ pub fn strings<R: Read, W: Write>(
             &s,
             radix,
             file_name_flag,
-            file_name,
+            display_name,
         )?;
     }
 
