@@ -2,8 +2,10 @@ use crate::args::Radix;
 use std::io::{self, Read, Write};
 
 // checks if a byte is printable
-fn is_printable(b: u8) -> bool {
-    (0x20..=0x7E).contains(&b) || b == 0x09
+fn is_printable(b: u8, include_all_whitespace: bool) -> bool {
+    (0x20..=0x7E).contains(&b)
+        || b == 0x09
+        || (include_all_whitespace && (0x09..=0x0D).contains(&b))
 }
 
 fn print_line<W: Write>(
@@ -36,6 +38,7 @@ pub fn strings<R: Read, W: Write>(
     n_len: usize,
     radix: Option<Radix>,
     file_name_flag: bool,
+    include_all_whitespace: bool,
     mut output: W,
 ) -> Result<(), Box<dyn std::error::Error>> {
     if n_len == 0 {
@@ -59,7 +62,7 @@ pub fn strings<R: Read, W: Write>(
         for (i, &b) in buffer[..bytes_read].iter().enumerate() {
             let current_byte_location = total_bytes_read + i;
 
-            if is_printable(b) {
+            if is_printable(b, include_all_whitespace) {
                 current_string.push(b);
             } else {
                 if current_string.len() >= n_len {

@@ -17,6 +17,7 @@ fn main() {
             args.n,
             args.radix(),
             args.f,
+            args.w,
             io::stdout(),
         ) {
             eprintln!("{}", e);
@@ -41,6 +42,7 @@ fn main() {
                 args.n,
                 args.radix(),
                 args.f,
+                args.w,
                 io::stdout(),
             ) {
                 eprintln!("{}", e);

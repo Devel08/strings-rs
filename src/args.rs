@@ -28,6 +28,10 @@ pub struct Args {
     /// An alias for --radix=o
     #[arg(short = 'o', action = clap::ArgAction::SetTrue)]
     pub o: bool,
+
+    /// Include all whitespace as valid string characters
+    #[arg(short = 'w', long = "include-all-whitespace")]
+    pub w: bool,
 }
 
 impl Args {
