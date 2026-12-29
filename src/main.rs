@@ -8,6 +8,7 @@ use std::io::{self, BufReader};
 
 fn main() {
     let args = Args::parse();
+    let encoding = args.encoding.unwrap_or_default();
     let mut has_error = false;
 
     if args.filenames.is_empty() {
@@ -18,6 +19,7 @@ fn main() {
             args.radix(),
             args.f,
             args.w,
+            encoding,
             io::stdout(),
         ) {
             eprintln!("{}", e);
@@ -43,6 +45,7 @@ fn main() {
                 args.radix(),
                 args.f,
                 args.w,
+                encoding,
                 io::stdout(),
             ) {
                 eprintln!("{}", e);

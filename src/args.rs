@@ -7,6 +7,23 @@ pub enum Radix {
     X,
 }
 
+#[derive(ValueEnum, Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum Encoding {
+    #[value(name = "s")]
+    #[default]
+    SevenBit,
+    #[value(name = "S")]
+    EightBit,
+    #[value(name = "b")]
+    U16Big,
+    #[value(name = "l")]
+    U16Little,
+    #[value(name = "B")]
+    U32Big,
+    #[value(name = "L")]
+    U32Little,
+}
+
 #[derive(Parser, Debug)]
 #[command(author, version, about, long_about = None)]
 pub struct Args {
@@ -32,6 +49,10 @@ pub struct Args {
     /// Include all whitespace as valid string characters
     #[arg(short = 'w', long = "include-all-whitespace")]
     pub w: bool,
+
+    /// Select character size and endianness
+    #[arg(short = 'e', long = "encoding", value_enum)]
+    pub encoding: Option<Encoding>,
 }
 
 impl Args {
