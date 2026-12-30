@@ -53,6 +53,10 @@ pub struct Args {
     /// Select character size and endianness
     #[arg(short = 'e', long = "encoding", value_enum)]
     pub encoding: Option<Encoding>,
+
+    /// String used to separate strings in output
+    #[arg(short = 's', long = "output-separator", default_value = "\n")]
+    pub output_separator: String,
 }
 
 impl Args {

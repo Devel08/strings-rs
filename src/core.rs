@@ -34,6 +34,7 @@ fn print_line<W: Write>(
     radix: Option<Radix>,
     file_name_flag: bool,
     file_name: &str,
+    output_separator: &[u8],
 ) -> io::Result<()> {
     if file_name_flag {
         write!(w, "{}: ", file_name)?;
@@ -47,7 +48,7 @@ fn print_line<W: Write>(
     }
 
     w.write_all(s)?;
-    w.write_all(b"\n")
+    w.write_all(output_separator)
 }
 
 pub fn strings<R: Read, W: Write>(
@@ -58,6 +59,7 @@ pub fn strings<R: Read, W: Write>(
     file_name_flag: bool,
     include_all_whitespace: bool,
     encoding: Encoding,
+    output_separator: &[u8],
     mut output: W,
 ) -> Result<(), Box<dyn std::error::Error>> {
     if n_len == 0 {
@@ -100,6 +102,7 @@ pub fn strings<R: Read, W: Write>(
                         radix,
                         file_name_flag,
                         display_name,
+                        output_separator,
                     )?;
                 }
                 current_string.clear();
@@ -125,6 +128,7 @@ pub fn strings<R: Read, W: Write>(
             radix,
             file_name_flag,
             display_name,
+            output_separator,
         )?;
     }
 

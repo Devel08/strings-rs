@@ -20,6 +20,7 @@ fn main() {
             args.f,
             args.w,
             encoding,
+            args.output_separator.as_bytes(),
             io::stdout(),
         ) {
             eprintln!("{}", e);
@@ -46,6 +47,7 @@ fn main() {
                 args.f,
                 args.w,
                 encoding,
+                args.output_separator.as_bytes(),
                 io::stdout(),
             ) {
                 eprintln!("{}", e);
