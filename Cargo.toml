@@ -5,3 +5,7 @@ edition = "2024"
 
 [dependencies]
 clap = { version = "4.0", features = ["derive"] }
+
+[dev-dependencies]
+ctor = "1.0.0"
+uutests = "0.13"
