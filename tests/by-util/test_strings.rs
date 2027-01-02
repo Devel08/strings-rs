@@ -123,6 +123,16 @@ fn long_string_across_read_boundary() {
 }
 
 #[test]
+fn version_aliases() {
+    for flag in ["-v", "-V", "--version"] {
+        new_ucmd!()
+            .arg(flag)
+            .succeeds()
+            .stdout_contains("strings-rs");
+    }
+}
+
+#[test]
 fn file_input() {
     new_ucmd!()
         .args(&["-f", "sample.bin"])

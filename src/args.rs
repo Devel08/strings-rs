@@ -1,4 +1,4 @@
-use clap::{Parser, ValueEnum};
+use clap::{CommandFactory, FromArgMatches, Parser, ValueEnum};
 
 #[derive(ValueEnum, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Radix {
@@ -60,6 +60,21 @@ pub struct Args {
 }
 
 impl Args {
+    pub fn parse() -> Self {
+        let matches = Self::command()
+            .disable_version_flag(true)
+            .arg(
+                clap::Arg::new("version")
+                    .short('V')
+                    .visible_short_alias('v')
+                    .long("version")
+                    .help("Print version")
+                    .action(clap::ArgAction::Version),
+            )
+            .get_matches();
+        Self::from_arg_matches(&matches).unwrap_or_else(|e| e.exit())
+    }
+
     pub fn radix(&self) -> Option<Radix> {
         if self.o { Some(Radix::O) } else { self.t }
     }
